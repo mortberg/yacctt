@@ -505,9 +505,9 @@ checkPLam v t = do
     VLineP a -> do
       unlessM (a === v) $ throwError (
         "checkPLam\n" ++ show v ++ "\n/=\n" ++ show a)
-      vt0 <- vt @@@ Dir Zero
-      vt1 <- vt @@@ Dir One
-      return (vt0,vt1)
+      -- vt0 <- vt @@@ Dir Zero
+      -- vt1 <- vt @@@ Dir One
+      return (VAppII vt 0,VAppII vt 1)
     _ -> throwError $ show vt ++ " is not a path"
 
 checkPLamSystem :: II -> Ter -> Val -> System Ter -> Typing ()
