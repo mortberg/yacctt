@@ -94,7 +94,7 @@ initLoop flags f hist = do
                         (\e -> do putStrLn $ unlines $
                                     ("Exception: " :
                                      (takeWhile (/= "CallStack (from HasCallStack):")
-                                                   (lines $ show (e :: SomeException))))
+                                                   (lines $ show (e :: E.SomeException))))
                                   return ([],[],[]))
   -- Translate to TT
   let res = runResolver $ resolveModules mods
@@ -155,9 +155,9 @@ loop flags f names tenv = do
                 start <- liftIO getCurrentTime
                 e <- liftIO $ runEval $ join (mod <$> E.eval (TC.env tenv) body)
                 -- Let's not crash if the evaluation raises an error:
-                liftIO $ catch (putStrLn (msg ++ shrink (show e)))
+                liftIO $ E.catch (putStrLn (msg ++ shrink (show e)))
                                (\e -> putStrLn ("Exception: " ++
-                                                show (e :: SomeException)))
+                                                show (e :: E.SomeException)))
                 stop <- liftIO getCurrentTime
                 -- Compute time and print nicely
                 let time = diffUTCTime stop start

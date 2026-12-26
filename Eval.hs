@@ -731,13 +731,13 @@ instance Convertible Val where
     j <- fresh
     case (u,v) of
       (Ter (Lam x a u) e,Ter (Lam x' a' u') e')       -> do
-        v@(VVar n _) <- mkVarNice ns x <$> eval e a
+        ~v@(VVar n _) <- mkVarNice ns x <$> eval e a
         join $ conv (n:ns) <$> eval (upd (x,v) e) u <*> eval (upd (x',v) e') u'
       (Ter (Lam x a u) e,u')                          -> do
-        v@(VVar n _) <- mkVarNice ns x <$> eval e a
+        ~v@(VVar n _) <- mkVarNice ns x <$> eval e a
         join $ conv (n:ns) <$> eval (upd (x,v) e) u <*> app u' v
       (u',Ter (Lam x a u) e)                          -> do
-        v@(VVar n _) <- mkVarNice ns x <$> eval e a
+        ~v@(VVar n _) <- mkVarNice ns x <$> eval e a
         join $ conv (n:ns) <$> app u' v <*> eval (upd (x,v) e) u
       (Ter (Split _ p _ _) e,Ter (Split _ p' _ _) e') -> pure (p == p') <&&> conv ns e e'
       (Ter (Sum p _ _) e,Ter (Sum p' _ _) e')         -> pure (p == p') <&&> conv ns e e'
